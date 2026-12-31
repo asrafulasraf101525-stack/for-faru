@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Fareha — A Story I Will Remember</title>
+<style>
+:root{--bg:#090b13;--panel:#121725;--ink:#f4f0ed;--muted:#a8adbb;--rose:#e7a6b5;--gold:#d9c08a;--line:rgba(231,166,181,.2)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% 5%,#302037 0,transparent 38%),radial-gradient(ellipse at 90% 80%,#17253a 0,transparent 40%),var(--bg);color:var(--ink);font-family:Georgia,"Noto Serif Bengali",serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.24;background-image:radial-gradient(#fff 0.6px,transparent .8px);background-size:47px 47px}
+.shell{width:min(900px,94vw);margin:0 auto;padding:28px 0 50px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:12px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase}
+.mark{color:var(--rose)}
+.hero{min-height:64vh;display:grid;place-content:center;text-align:center;padding:40px 18px}
+.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font:11px Arial,sans-serif}
+h1{font-size:clamp(2.5rem,8vw,5.2rem);font-weight:400;line-height:1.05;margin:22px 0;color:#fff2ed}
+.hero p{max-width:590px;margin:0 auto;color:var(--muted);font-size:1.1rem;line-height:1.8}
+.enter{margin:34px auto 0;border:1px solid var(--rose);color:var(--ink);background:transparent;padding:13px 23px;border-radius:30px;cursor:pointer;font:12px Arial,sans-serif;letter-spacing:2px;transition:.25s}
+.enter:hover{background:var(--rose);color:#17111a}
+.progress-wrap{position:sticky;top:0;z-index:5;background:rgba(9,11,19,.82);backdrop-filter:blur(12px);padding:12px 0}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font:11px Arial,sans-serif;letter-spacing:1px;margin-bottom:8px}
+.track{height:2px;background:#303342;border-radius:5px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--rose),var(--gold));transition:width .35s}
+.book{background:linear-gradient(145deg,rgba(24,29,44,.96),rgba(15,18,29,.97));border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,58px);box-shadow:0 30px 100px #0007;min-height:480px}
+.chapter{display:none;animation:rise .45s ease}.chapter.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.num{font:11px Arial,sans-serif;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+h2{font-size:clamp(1.8rem,5vw,3rem);font-weight:400;margin:14px 0 8px;color:#fff0eb}
+.sub{color:var(--rose);font-style:italic;margin:0 0 30px;font-size:1rem}
+.copy{font-size:clamp(1rem,2.2vw,1.15rem);line-height:2.05;color:#e9e5e4;white-space:pre-line}
+.copy p{margin:0 0 17px}
+.quote{margin-top:32px;padding:17px 20px;border-left:2px solid var(--rose);color:var(--gold);font-style:italic;line-height:1.7}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:24px}
+.nav button{border:1px solid #55566a;background:#171c2b;color:var(--ink);padding:12px 18px;border-radius:30px;cursor:pointer;font:12px Arial,sans-serif;letter-spacing:1px}
+.nav button:hover{border-color:var(--rose);color:var(--rose)}.nav button:disabled{opacity:.25;cursor:not-allowed}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:22px auto;max-width:650px}
+.dot{width:7px;height:7px;border:0;border-radius:50%;background:#4b5060;padding:0;cursor:pointer}.dot.active{background:var(--rose);transform:scale(1.5)}
+.footer{text-align:center;color:#777f91;font:11px Arial,sans-serif;letter-spacing:2px;margin-top:34px}
+@media(max-width:560px){.shell{padding-top:18px}.hero{min-height:58vh}.book{min-height:560px}.copy{line-height:1.9}.nav button{padding:11px 14px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="top"><span class="mark">A STORY KEPT IN MEMORY</span><span>For Fareha</span></div>
+  <section class="hero" id="cover">
+    <div class="eyebrow">Some memories remain</div>
+    <h1>Our Unfinished<br>Pages</h1>
+    <p>কিছু গল্প প্রত্যাশামতো শেষ হয় না। তবুও সেই গল্পের সুন্দর মুহূর্তগুলো সত্যি থাকে, স্মৃতিতে থেকে যায়।</p>
+    <button class="enter" onclick="openBook()">OPEN THE LETTER</button>
+  </section>
+  <div id="reader" hidden>
+    <div class="progress-wrap">
+      <div class="progress-meta"><span id="chapterLabel">MEMORY 01 / 21</span><span id="percent">5%</span></div>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+    <main class="book" id="book">
+      <article class="chapter active"><div class="num">Memory 01 · The beginning</div><h2>The Day It All Began</h2><div class="sub">A simple practical notebook, an unexpected first page.</div><div class="copy">
+<p>Faru,</p><p>জানো, আমাদের গল্পটার শুরুটা কতটা সাধারণ ছিল? কোনো সিনেমার মতো পরিচয় হয়নি, ছিল না কোনো বিশেষ আয়োজন। সবকিছুর শুরু হয়েছিল একটা Practical খাতাকে কেন্দ্র করে।</p><p>তুমিই প্রথম আমাকে SMS দিয়েছিলে, জানতে চেয়েছিলে আমি Practical খাতা লিখেছি কি না। তারপর তুমি আমার কাছ থেকে খাতাটা নিয়েছিলে।</p><p>তখন কি আমরা কেউ জানতাম, একটা সাধারণ Practical খাতা একদিন আমাদের জীবনের এত সুন্দর একটা গল্পের প্রথম পৃষ্ঠা হয়ে উঠবে?</p></div><div class="quote">Sometimes, the most beautiful stories begin in the most ordinary ways.</div></article>
+
+      <article class="chapter"><div class="num">Memory 02 · Getting closer</div><h2>From Strangers to Something Familiar</h2><div class="sub">The comfort I had never expected.</div><div class="copy"><p>প্রথমে আমাদের কথাবার্তা ছিল একদম সাধারণ। কিন্তু ধীরে ধীরে তোমার সঙ্গে এমন একটা স্বাচ্ছন্দ্য তৈরি হয়ে গেল, যেটা আগে কোনো মেয়ের সঙ্গে আমার হয়নি।</p><p>কখন যে তোমার সঙ্গে এত সহজভাবে কথা বলতে শুরু করলাম, কখন যে তোমার সঙ্গে কথা বলাটা আমার কাছে এত স্বাভাবিক হয়ে গেল, নিজেও বুঝতে পারিনি।</p><p>তুমি ধীরে ধীরে আমার প্রতিদিনের পরিচিত একজন মানুষ থেকে একটু বিশেষ কেউ হয়ে উঠছিলে।</p></div><div class="quote">Some people slowly become a familiar part of every day.</div></article>
+
+      <article class="chapter"><div class="num">Memory 03 · That picture</div><h2>That One Picture</h2><div class="sub">A little joke I still remember.</div><div class="copy"><p>একদিন তুমি WhatsApp-এ একটা সুন্দর Profile Picture দিয়েছিলে। ছবিটা দেখে আমি মজা করে বলেছিলাম—</p><p>“হয় আমাকে Block করো, না হয় Profile Picture সরিয়ে ফেলো!”</p><p>তারপর তুমি সত্যিই ছবিটা পরিবর্তন করেছিলে। ঘটনাটা হয়তো তোমার কাছে খুব সাধারণ ছিল, কিন্তু আমার কাছে সেটা আমাদের ছোট ছোট মজার স্মৃতিগুলোর একটা হয়ে রয়ে গেছে।</p></div><div class="quote">The smallest moments sometimes become the ones we remember most.</div></article>
+
+      <article class="chapter"><div class="num">Memory 04 · A new feeling</div><h2>Somewhere Between Friendship and Feelings</h2><div class="sub">When ordinary conversations started to mean more.</div><div class="copy"><p>তোমার সঙ্গে কথা বলতে বলতে কখন যে তোমাকে একটু অন্যভাবে ভাবতে শুরু করেছিলাম, সেটা বুঝতেই পারিনি।</p><p>আগে যেসব কথা ছিল একদম সাধারণ, সেগুলোই ধীরে ধীরে আমার দিনের বিশেষ অংশ হয়ে উঠল। তোমার একটা মেসেজ, একটু সময় দেওয়া, কিংবা ছোট্ট কোনো কথা—সবকিছুই আমার কাছে আলাদা গুরুত্ব পেতে শুরু করল।</p></div><div class="quote">Some feelings arrive quietly, without asking permission.</div></article>
+
+      <article class="chapter"><div class="num">Memory 05 · The maya</div><h2>Falling Into Your Maya</h2><div class="sub">I never planned for this feeling.</div><div class="copy"><p>একসময় বুঝতে পারলাম, আমি তোমার মায়ায় পড়ে গেছি। কোনো পরিকল্পনা ছিল না, কোনো সিদ্ধান্তও ছিল না। শুধু তোমার সঙ্গে কথা বলতে বলতে, তোমাকে জানতে জানতে, তোমার প্রতি একটা গভীর ভালো লাগা তৈরি হয়ে গেল।</p><p>তুমি কখন আমার কাছে এতটা গুরুত্বপূর্ণ হয়ে উঠলে, সেটা হয়তো আমি নিজেও বলতে পারব না। কিন্তু একটা বিষয় বুঝেছিলাম—তোমাকে আর অন্য সবার মতো সাধারণভাবে দেখতে পারছি না।</p><p>তুমি আমার কাছে আলাদা হয়ে গিয়েছিলে, Faru.</p></div><div class="quote">I never planned to fall for you. Somehow, my heart just chose you.</div></article>
+
+      <article class="chapter"><div class="num">Memory 06 · Unspoken words</div><h2>Words I Could Never Say</h2><div class="sub">Trying to tell you, without knowing how.</div><div class="copy"><p>তোমাকে ভালো লাগার কথাটা সরাসরি বলার সাহস শুরুতে আমার ছিল না। তাই কখনো ইঙ্গিতে, কখনো মজার ছলে, কখনো কথার ফাঁকে নিজের অনুভূতিটা বোঝানোর চেষ্টা করতাম।</p><p>মনের মধ্যে অনেক কথা থাকলেও সেগুলো ঠিকভাবে সাজিয়ে বলতে পারতাম না। ভয় হতো, যদি কথাগুলো বলার পর আমাদের এই সুন্দর স্বাচ্ছন্দ্যটাই বদলে যায়!</p></div><div class="quote">Not every feeling finds its words at the right time.</div></article>
+
+      <article class="chapter"><div class="num">Memory 07 · More honest</div><h2>When My Feelings Grew Louder</h2><div class="sub">The day I stopped hiding every little hint.</div><div class="copy"><p>সময় গড়ানোর সঙ্গে সঙ্গে তোমার প্রতি আমার ভালো লাগাটা আর নিজের মধ্যে আটকে রাখতে পারছিলাম না। আগের চেয়ে একটু বেশি খোলাখুলিভাবে তোমাকে নিজের অনুভূতির কথা জানাতে শুরু করলাম।</p><p>আমি চাইতাম তুমি অন্তত বুঝতে পারো, তোমাকে আমার কাছে কতটা বিশেষ মনে হয়।</p></div><div class="quote">Some truths become too meaningful to keep unspoken.</div></article>
+
+      <article class="chapter"><div class="num">Memory 08 · December 20</div><h2>The Day I Heard It Too</h2><div class="sub">A date that will stay with me.</div><div class="copy"><p>২০ ডিসেম্বর। আমাদের গল্পের খুব বিশেষ একটা তারিখ।</p><p>সেদিন প্রথমবার তুমি নিজে থেকেই আমাকে বলেছিলে যে তুমিও আমাকে ভালোবাসো, আমার প্রতি তোমারও Attraction কাজ করে।</p><p>এতদিন আমি তোমাকে নিজের অনুভূতির কথা বোঝানোর চেষ্টা করছিলাম। কিন্তু সেদিন প্রথমবার তোমার দিক থেকেও সেই অনুভূতির প্রকাশ পেয়েছিল। আমার কাছে মুহূর্তটা বিশেষ ছিল, কারণ সেদিন তোমার নিজের অনুভূতির কথাও শুনতে পেয়েছিলাম।</p></div><div class="quote">December 20 — a date I'll always remember.</div></article>
+
+      <article class="chapter"><div class="num">Memory 09 · Growing affection</div><h2>A Little More of You, Every Day</h2><div class="sub">The days that made the bond feel deeper.</div><div class="copy"><p>২০ ডিসেম্বরের পর তোমার প্রতি আমার অনুভূতিগুলো যেন আরও গভীর হয়ে উঠল। তোমার সঙ্গে কথা বলা, তোমার খোঁজ নেওয়া, তোমার ছোট ছোট বিষয় মনে রাখা—সবকিছুর মধ্যেই আলাদা একটা আনন্দ খুঁজে পেতাম।</p><p>আমি জানি, সব দিন একরকম ছিল না। তবুও সেই সময়ের অনেক ছোট ছোট মুহূর্ত আমার কাছে মূল্যবান হয়ে থাকবে।</p></div><div class="quote">A collection of little moments became a memory I treasure.</div></article>
+
+      <article class="chapter"><div class="num">Memory 10 · First gifts</div><h2>My First Little Gifts for You</h2><div class="sub">A bouquet, bangles, and a wish to make you smile.</div><div class="copy"><p>তোমাকে প্রথমবার কিছু উপহার দেওয়ার স্মৃতিটাও আমার কাছে খুব বিশেষ। তোমার জন্য ফুলের Bouquet আর চুড়ি নিয়ে গিয়েছিলাম।</p><p>উপহারগুলো হয়তো খুব বড় কিছু ছিল না, কিন্তু সেগুলোর সঙ্গে আমার অনেকটা আন্তরিকতা জড়িয়ে ছিল। তোমার মুখে একটু হাসি দেখতে পারাটাই তখন আমার কাছে অনেক বড় পাওয়া ছিল।</p></div><div class="quote">It was never about the gift. It was about the thought behind it.</div></article>
+
+      <article class="chapter"><div class="num">Memory 11 · A moment</div><h2>The First Time I Held Your Hand</h2><div class="sub">A simple moment that stayed.</div><div class="copy"><p>জানো Faru, প্রথমবার যখন তোমার হাত ধরেছিলাম, তখন আমার কী যে ভালো লাগছিল, সেটা তোমাকে কখনো ঠিকভাবে বোঝাতে পারব না।</p><p>মুহূর্তটা হয়তো খুব সাধারণ ছিল, কিন্তু আমার কাছে ছিল ভীষণ বিশেষ। কিছু মুহূর্ত থাকে, যেগুলো খুব বেশি সময়ের জন্য আসে না, কিন্তু মনে অনেকদিন থেকে যায়। তোমার হাত প্রথমবার ধরার সেই মুহূর্তটাও আমার কাছে ঠিক তেমনই একটা স্মৃতি।</p></div><div class="quote">Some moments don't need words. They just stay in the heart.</div></article>
+
+      <article class="chapter"><div class="num">Memory 12 · The fear</div><h2>The Fear of Losing You</h2><div class="sub">Because you had become important.</div><div class="copy"><p>তোমাকে হারানোর ভয় আমার মধ্যে কখনো কখনো কাজ করত। হয়তো সেই ভয় থেকেই তোমাকে নিয়ে বেশি চিন্তা করতাম, কখনো বেশি প্রশ্ন করতাম, কখনো অজান্তেই তোমাকে একটু বেশি প্যারা দিয়ে ফেলতাম।</p><p>আমি চাইতাম তুমি বুঝতে পারো, তোমাকে নিয়ে আমার চিন্তার পেছনে অবহেলা নয়, বরং তোমাকে গুরুত্ব দেওয়ার একটা অনুভূতি ছিল। তবে এটাও বুঝি, ভালোবাসার সঙ্গে একে অপরের স্বস্তি ও ব্যক্তিগত জায়গাকেও সম্মান করা জরুরি।</p></div><div class="quote">Care should feel like care, never like a weight.</div></article>
+
+      <article class="chapter"><div class="num">Memory 13 · Things unsaid</div><h2>Things I Wish You Could Understand</h2><div class="sub">The feelings I struggled to explain.</div><div class="copy"><p>কখনো কখনো আমার মনে হতো, তুমি হয়তো আমার অনুভূতির গভীরতাটা পুরোপুরি বুঝতে পারছ না। আমি চাইতাম তুমি জানো, তোমাকে আমি কতটা আন্তরিকভাবে বেছে নিয়েছিলাম।</p><p>আমি নিখুঁত ছিলাম না। আমার ভুল ছিল, সীমাবদ্ধতা ছিল। কিন্তু তোমার প্রতি আমার অনুভূতিটা সত্যি ছিল। তোমাকে কোনো কিছু প্রমাণ করতে বাধ্য করা আমার উদ্দেশ্য ছিল না; শুধু চেয়েছিলাম আমরা দুজন দুজনকে বুঝতে শিখি।</p></div><div class="quote">I wanted to be understood, not to make you feel obligated.</div></article>
+
+      <article class="chapter"><div class="num">Memory 14 · Past and present</div><h2>Your Past, My Present, Our Future</h2><div class="sub">I never wanted to compete with your memories.</div><div class="copy"><p>তোমার অতীত নিয়ে আমার মনে কখনো কখনো প্রশ্ন এসেছে। তোমার জীবনে আগে কেউ বিশেষ ছিল কি না, সেই স্মৃতিগুলোর পাশে আমার জায়গাটা কেমন হবে—এসব ভেবে অস্থির হয়েছি।</p><p>কিন্তু আমি কখনো তোমার অতীত মুছে দিতে চাইনি, কিংবা কারও সঙ্গে প্রতিযোগিতা করতে চাইনি। আমি শুধু চেয়েছিলাম, তোমার বর্তমানের একজন গুরুত্বপূর্ণ মানুষ হতে এবং তোমার সঙ্গে নতুন সুন্দর স্মৃতি তৈরি করতে।</p></div><div class="quote">I never needed to erase your past to value our present.</div></article>
+
+      <article class="chapter"><div class="num">Memory 15 · Your choice</div><h2>I Never Wanted to Force Your Heart</h2><div class="sub">Love should be a choice made freely.</div><div class="copy"><p>আমি কখনো চাইনি তুমি আমার সঙ্গে এমন কোনো সম্পর্কে থাকো, যেখানে তোমার নিজের ইচ্ছা নেই। আমি চাইতাম তুমি নিজের মন থেকে আমাকে বেছে নাও।</p><p>ভালোবাসা জোর করে পাওয়া যায় না। দুজনের ইচ্ছা, বিশ্বাস, সম্মান আর যত্ন থেকেই একটা সম্পর্ক সুন্দর হয়। তোমার সিদ্ধান্ত আমার ইচ্ছার সঙ্গে না মিললেও, তোমার নিজের সিদ্ধান্ত নেওয়ার অধিকারকে আমি সম্মান করি।</p></div><div class="quote">A genuine choice means more than a forced promise.</div></article>
+
+      <article class="chapter"><div class="num">Memory 16 · My imperfections</div><h2>I Was Never Perfect</h2><div class="sub">But my feelings were sincere.</div><div class="copy"><p>আমি জানি, আমি হয়তো তোমার জন্য Perfect নই। আমার অনেক সীমাবদ্ধতা আছে। হয়তো আমার কোনো আচরণে কখনো তোমার বিরক্তি লেগেছে, কখনো তোমাকে একটু বেশিই প্যারা দিয়ে ফেলেছি। তোমাকে নিয়ে অনেক চিন্তা হতো বলেই হয়তো এমনটা করেছি।</p><p>আর Ignore করার ব্যাপারে একটা কথা বলতে চাই। আমি সত্যিই Ignore জিনিসটা খুব অপছন্দ করি। আমার জীবনে যারা পাশে থেকেছে, তাদের কাউকেই ইচ্ছা করে অবহেলা করতে চাই না। তোমাকেও কখনো ইচ্ছা করে Ignore করিনি। কখনো কোনো কারণে SMS দিতে দেরি হয়ে গেলে, সেটা তোমাকে অবহেলা করার জন্য ছিল না।</p><p>আরেকটা কথা, আমি হয়তো তোমার চেয়ে Handsome, Smart কিংবা অন্য কোনো দিক থেকে ভালো কাউকে খুঁজে পাওয়ার কথা ভাবতেও চাই না। কারণ আমার কাছে তুমিই সেই মানুষ, যাকে আমি নিজের মন থেকেই বেছে নিয়েছিলাম।</p></div><div class="quote">I had flaws, but I never treated my feelings as a game.</div></article>
+
+      <article class="chapter"><div class="num">Memory 17 · A second love</div><h2>My Second Love</h2><div class="sub">The first time I felt this drawn to someone again.</div><div class="copy"><p>জীবনে প্রথমবার হয়তো কারও প্রতি এতটা আকৃষ্ট হয়েছিলাম। তোমাকে ঘিরে এত স্বপ্ন, এত ভাবনা, এত মায়া তৈরি হবে—সেটা আগে বুঝিনি।</p><p>তুমি আমার জীবনের দ্বিতীয় ভালোবাসার গল্পের মানুষ। এই গল্পটা হয়তো আমার কল্পনার মতো দীর্ঘ হলো না, কিন্তু তোমাকে ঘিরে যে অনুভূতি তৈরি হয়েছিল, সেটা আমার জীবনের একটা সত্যি অধ্যায় হয়ে থাকবে।</p><p>কোনো সম্পর্ক শেষ হয়ে গেলেই তার ভেতরের সব সুন্দর মুহূর্ত মিথ্যা হয়ে যায় না।</p></div><div class="quote">A chapter can end and still remain meaningful.</div></article>
+
+      <article class="chapter"><div class="num">Memory 18 · The memories</div><h2>What I Will Keep</h2><div class="sub">Not a promise, just memories I won't deny.</div><div class="copy"><p>আমাদের প্রথম কথোপকথন, Practical খাতার সেই ছোট্ট ঘটনা, তোমার Profile Picture, আমাদের কথাবার্তা, ২০ ডিসেম্বরের কথা, তোমার জন্য প্রথম ফুল আর চুড়ি, প্রথমবার হাত ধরে থাকা—সবকিছুই আমার স্মৃতির অংশ হয়ে থাকবে।</p><p>আমি জানি না তুমি এসব কতটা মনে রাখবে। হয়তো তোমার কাছে কিছু ঘটনা একসময় সাধারণ হয়ে যাবে। কিন্তু আমার কাছে এগুলো আমাদের গল্পের কিছু সুন্দর পৃষ্ঠা।</p></div><div class="quote">I will remember the good without denying the ending.</div></article>
+
+      <article class="chapter"><div class="num">Memory 19 · The last page</div><h2>Before I Say Goodbye</h2><div class="sub">A wish for your life, wherever it takes you.</div><div class="copy"><p>Faru, আমি সত্যিই চেয়েছিলাম জীবনের অনেকগুলো বছর আমরা একসঙ্গে সুন্দর স্মৃতি তৈরি করি। ভবিষ্যৎ আমাদের জন্য কী লিখে রেখেছে জানতাম না, কিন্তু তোমার পাশে থাকার ইচ্ছাটা আমার ছিল।</p><p>আজ সেই ইচ্ছার জায়গায় একটা কঠিন বাস্তবতা এসে দাঁড়িয়েছে। তবুও আমি চাই, তুমি ভালো থাকো। তোমার জীবনে শান্তি থাকুক, তোমার স্বপ্নগুলো পূরণ হোক, তুমি নিজের যত্ন নাও।</p></div><div class="quote">Some endings arrive before we are ready to say goodbye.</div></article>
+
+      <article class="chapter"><div class="num">Memory 20 · The day everything changed</div><h2>The Day Everything Changed</h2><div class="sub">A decision I never saw coming.</div><div class="copy"><p>Faru,</p><p>আজকের দিনটা হয়তো আমার জীবনের এমন একটা দিন হয়ে থাকবে, যেটা আমি চাইলেও সহজে ভুলতে পারব না। আজ তুমি আমার সঙ্গে সম্পর্ক শেষ করার সিদ্ধান্ত নিয়েছ। কিন্তু কেন এমন সিদ্ধান্ত নিলে, কী এমন ঘটল, কোন বিষয়টা তোমাকে এই জায়গায় নিয়ে এল—আমি কিছুই জানি না।</p><p>সবচেয়ে বেশি কষ্ট হয়তো বিচ্ছেদের সিদ্ধান্তটায় নয়, বরং এতগুলো স্মৃতি আর অনুভূতির পরও কারণটা না জানতে পারায়। আমি কখনো ভাবিনি আমাদের গল্পটা এভাবে থেমে যাবে।</p><p>আজ একটা বিষয় খুব ভালোভাবে বুঝলাম—একটা মানুষ loyal থাকার পরও শেষ পর্যন্ত কী পেতে পারে।</p><p>সমস্যা নেই। Thank you for everything. তোমার জীবনে আসার সুযোগ দেওয়ার জন্য, এতগুলো সুন্দর স্মৃতি দেওয়ার জন্য, আমাকে ভালোবাসার অনুভূতিটা চিনিয়ে দেওয়ার জন্য ধন্যবাদ।</p><p>আমি আশা করি, তুমি তোমার চাওয়াটা পেয়ে গেছ। আমিও তোমার সিদ্ধান্ত সাদরেই গ্রহণ করলাম।</p></div><div class="quote">Sometimes, the hardest goodbye is the one we never thought we would have to say.</div></article>
+
+      <article class="chapter"><div class="num">Memory 21 · My last words</div><h2>My Last Words to You</h2><div class="sub">Not every love story gets the ending it dreams of.</div><div class="copy"><p>Faru,</p><p>আমাকে নিয়ে টেনশন কোরো না। আমি চেষ্টা করব নিজেকে সামলে নিতে। হয়তো এই বিচ্ছেদের কষ্টটা অনেক দিন বয়ে বেড়াতে হবে, হয়তো কিছু স্মৃতি কখনোই মুছে যাবে না। তবুও নিজের যত্ন নেব, নিজের জীবনটাকেও গুরুত্ব দেব।</p><p>তোমাকে আমি আমার জীবনের থেকেও হয়তো বেশি ভালোবেসে ফেলেছিলাম। আর সামনেও তোমার জন্য আমার মনে ভালোবাসা ও শুভকামনা থেকে যাবে।</p><p>তুমি সুখে থেকো, ভালো থেকো। নিজের যত্ন নিও। জীবনে অনেক দূর এগিয়ে যেয়ো, তোমার সব স্বপ্ন পূরণ হোক।</p><p>হয়তো একদিন তুমি পেছনে ফিরে আমাদের সময়গুলোর কথা ভাববে। হয়তো তখন বুঝবে, যখন একজন মানুষ পাশে ছিল, তখন তার উপস্থিতির মূল্যটা পুরোপুরি বোঝা হয়নি। কিছু মানুষ একবার জীবন থেকে হারিয়ে গেলে আগের মতো করে আর ফিরে পাওয়া যায় না।</p><p>আমি জানি না, ভবিষ্যতে আমাদের কখনো কথা হবে কি না। হয়তো আর কখনো কথা হবে না। কিন্তু আমার কাছে তুমি সবসময় একটা বিশেষ স্মৃতি হয়ে থাকবে।</p><p>জীবনে প্রথমবার হয়তো কোনো একজন মানুষের প্রতি এতটা আকৃষ্ট হয়েছিলাম, এতটা মায়ায় জড়িয়ে পড়েছিলাম। অথচ সেই মানুষটাকে আমার জীবনে এত দীর্ঘ সময়ের জন্য পাওয়া হলো না।</p><p>সমস্যা নেই, Faru। সব গল্পের শেষটা একরকম হয় না। আমি তোমার সিদ্ধান্তকে সম্মান করছি। শুধু চাই, তুমি সত্যিই ভালো থেকো।</p><p>আমাদের গল্পটা হয়তো আমার কল্পনার মতো শেষ হলো না, কিন্তু তার মানে এই নয় যে গল্পটার সুন্দর মুহূর্তগুলো মিথ্যা ছিল।</p><p><strong>I Love You, Fareha. Forever. ❤️</strong></p><p>হয়তো আর কখনো তোমাকে এই কথাটা বলা হবে না। তবুও আজ শেষবারের মতো বলে রাখলাম।</p><p>ভালো থেকো, Faru। নিজের যত্ন নিও।</p></div><div class="quote">You were a beautiful chapter in my life, even if you weren't meant to be its ending.</div></article>
+    </main>
+    <div class="dots" id="dots"></div>
+    <div class="nav"><button id="prev" onclick="move(-1)">← PREVIOUS</button><span style="color:#969bad;font:11px Arial;letter-spacing:1px" id="navCount">01 / 21</span><button id="next" onclick="move(1)">NEXT →</button></div>
+  </div>
+  <div class="footer">MADE OF MEMORIES · HANDLE WITH CARE</div>
+</div>
+<script>
+const chapters=[...document.querySelectorAll('.chapter')];let current=0;
+const dots=document.getElementById('dots');
+chapters.forEach((_,i)=>{const b=document.createElement('button');b.className='dot';b.title='Open memory '+(i+1);b.onclick=()=>show(i);dots.appendChild(b)});
+function openBook(){document.getElementById('cover').style.display='none';document.getElementById('reader').hidden=false;show(0);window.scrollTo({top:0,behavior:'smooth'})}
+function show(i){current=Math.max(0,Math.min(chapters.length-1,i));chapters.forEach((c,j)=>c.classList.toggle('active',j===current));[...dots.children].forEach((d,j)=>d.classList.toggle('active',j===current));let n=current+1;document.getElementById('chapterLabel').textContent=`MEMORY ${String(n).padStart(2,'0')} / ${chapters.length}`;document.getElementById('navCount').textContent=`${String(n).padStart(2,'0')} / ${chapters.length}`;let pct=Math.round(n/chapters.length*100);document.getElementById('percent').textContent=pct+'%';document.getElementById('fill').style.width=pct+'%';document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===chapters.length-1;document.getElementById('book').scrollIntoView({behavior:'smooth',block:'start'})}
+function move(d){show(current+d)}
+document.addEventListener('keydown',e=>{if(document.getElementById('reader').hidden)return;if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+</script>
+</body>
+</html>
